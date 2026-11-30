@@ -170,6 +170,7 @@
 
   html {
     font-family: var(--font-sans);
+    color-scheme: light;
   }
 
   body {
