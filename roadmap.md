@@ -6,3 +6,4 @@
 - [x] Test validation and the browser submission, success, and reset states.
 - [x] Confirm live webhook delivery.
 - [x] Replace fixed success copy with the webhook acknowledgement and verify delivery, display, and reset.
+- [x] Add a persistent light/dark switch, follow system preference initially, and verify desktop/mobile behavior.
