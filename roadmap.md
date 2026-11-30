@@ -4,4 +4,5 @@
 - [x] Send validated submissions to the private `FEEDBACK_WEBHOOK_URL` webhook.
 - [x] Add loading, success, error, and submit-more-feedback states.
 - [x] Test validation and the browser submission, success, and reset states.
-- [ ] Confirm live webhook delivery (blocked: the configured endpoint returns HTTP 404).
+- [x] Confirm live webhook delivery.
+- [x] Replace fixed success copy with the webhook acknowledgement and verify delivery, display, and reset.

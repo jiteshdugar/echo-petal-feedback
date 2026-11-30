@@ -2,6 +2,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Check, LoaderCircle, MessageCircleHeart, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
+import { Button } from "@/components/ui/button";
 import { submitFeedback } from "@/lib/feedback.functions";
 import { feedbackSchema, type FeedbackValues } from "@/lib/feedback-schema";
 
@@ -15,7 +16,7 @@ export function FeedbackForm() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
   const [formError, setFormError] = useState<string | null>(null);
-  const [submittedName, setSubmittedName] = useState("");
+  const [acknowledgement, setAcknowledgement] = useState("");
   const sendFeedback = useServerFn(submitFeedback);
 
   const isSubmitting = status === "submitting";
@@ -56,7 +57,7 @@ export function FeedbackForm() {
         return;
       }
 
-      setSubmittedName(result.data.name);
+      setAcknowledgement(response.acknowledgement);
       setStatus("success");
     } catch {
       setStatus("idle");
@@ -68,35 +69,31 @@ export function FeedbackForm() {
     setValues(emptyForm);
     setErrors({});
     setFormError(null);
+    setAcknowledgement("");
     setStatus("idle");
   }
 
   if (status === "success") {
-    const firstName = submittedName.trim().split(/\s+/)[0] || "there";
-
     return (
       <section
         className="animate-success-pop rounded-3xl border bg-card p-8 text-center shadow-feedback sm:p-10"
         aria-live="polite"
-        aria-labelledby="success-title"
+        aria-label="Feedback acknowledgement"
       >
         <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-success/15 text-success">
           <Check className="size-10" strokeWidth={2.25} aria-hidden="true" />
         </div>
-        <h2 id="success-title" className="mt-7 font-serif text-4xl font-medium tracking-tight">
-          Thank you, {firstName}!
-        </h2>
-        <p className="mx-auto mt-4 max-w-xs leading-7 text-muted-foreground">
-          Your feedback has been sent successfully. We appreciate you taking the time to share it.
+        <p className="mt-7 whitespace-pre-wrap break-words text-lg leading-8 text-foreground [overflow-wrap:anywhere]">
+          {acknowledgement}
         </p>
-        <button
+        <Button
           type="button"
           onClick={resetForm}
           className="mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20"
         >
           <MessageCircleHeart className="size-5" aria-hidden="true" />
           Share more feedback
-        </button>
+        </Button>
       </section>
     );
   }
@@ -189,7 +186,7 @@ export function FeedbackForm() {
           </div>
         )}
 
-        <button
+        <Button
           type="submit"
           disabled={isSubmitting}
           className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 disabled:cursor-wait disabled:opacity-75"
@@ -205,7 +202,7 @@ export function FeedbackForm() {
               <span>Submit feedback</span>
             </>
           )}
-        </button>
+        </Button>
         <p className="mt-4 text-center text-xs text-muted-foreground" aria-live="polite">
           {isSubmitting ? "Please keep this page open while we send your feedback." : "All fields are required."}
         </p>
